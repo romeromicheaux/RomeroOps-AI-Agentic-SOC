@@ -19,7 +19,7 @@ A simulated Security Operations Center built by Romero Micheaux using n8n and Cl
 3. Keep the workflow in simulation mode. Open the manual chat interface.
 4. Submit the [sample scenario](tests/SOC-103.md). Review the structured outputs and human escalation request.
 
-The export excludes credential bindings, webhook IDs and instance metadata. Import and execution of this sanitized copy have not been independently tested. Model usage may incur charges.
+The export excludes credential bindings, webhook IDs and instance metadata. Visual import has been verified; execution of the imported copy remains untested. Model usage may incur charges.
 
 ## Observed validation — December 16, 2026
 
@@ -30,3 +30,8 @@ Execution SOC-103 completed in approximately 3 minutes 20 seconds, with 36,155 r
 This is a portfolio prototype, not a production-certified SOC. One observed successful run does not establish reliability across scenarios. Metadata propagation currently relies partly on model compliance; add deterministic validation against the normalized event. Separate confidence from risk scores, improve urgent containment guidance, test prompt injection and conflicting metadata, add explicit handling of the no-escalation branch and approval outcomes, and optimize token usage. No live SIEM or remediation integration is implemented.
 
 See [test details](tests/SOC-103.md).
+
+
+## Import verification — December 16, 2026
+
+PASS (visual import): The GitHub JSON was downloaded and imported into a separate n8n workflow. All 22 nodes and their visible connections appeared intact. The five Anthropic model nodes displayed expected missing-credential warnings. The imported copy was not executed or published; runtime reproducibility remains unverified.
