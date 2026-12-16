@@ -4,23 +4,11 @@ A simulated Security Operations Center built by Romero Micheaux using n8n and Cl
 
 ## Architecture
 
-```mermaid
-flowchart TD
- A[Chat intake] --> B[Event normalization]
- B --> C[Threat detection]
- B --> D[Threat intelligence]
- B --> E[Risk assessment]
- C --> F[Merge and aggregate]
- D --> F
- E --> F
- F --> G[Remediation planning]
- F -. Specialist reports .-> H[Supervisor]
- G --> H
- H --> I[Incident report formatter]
- I --> J{Human escalation required?}
- J -->|Yes| K[Human review in chat]
- J -->|No| L[End of workflow]
-```
+![Animated n8n-inspired SOC architecture](docs/architecture.svg)
+
+*Illustrative data flow; not live execution telemetry. Animation depends on the viewer's SVG support.*
+
+[Open architecture diagram](docs/architecture.svg)
 
 22 nodes, five model-backed agents, structured output parsers and a human review gate. Agent prompts distinguish evidence from assumptions, preserve event metadata, and require human authorization for proposed changes.
 
